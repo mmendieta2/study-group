@@ -6,7 +6,7 @@ const MIN_CAPACITY = 1;
 const MAX_CAPACITY = 100;
 
 // DATA EXAMPLE
-// data ={ course: 'CSC300', title: 'Software Development', date: 'YYYY-MM-DD', time: 'HH:MM', location: 'Room 101', capacity: '5' }
+//={ course: 'CSC300', title: 'Software Development', date: 'YYYY-MM-DD', time: 'HH:MM', location: 'Room 101', capacity: '5' }
 
 // Returns null if the data is valid.
 // Otherwise returns a string: the message for the FIRST problem found.
