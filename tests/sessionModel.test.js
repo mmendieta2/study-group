@@ -106,7 +106,7 @@ describe('createSession', {todo: true}, () => {
 });
 
 // ANTHONY
-describe('getSessions', {todo: true}, () => {
+describe('getSessions', () => {
     const titles = (sessions) => sessions.map((s) => s.title);
 
     test('returns every session when there are no filters', () => {

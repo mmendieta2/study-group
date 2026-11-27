@@ -87,8 +87,49 @@ function createSession(organizerId, data) {
 // - course and location: case-insensitive "contains" match
 // - date: exact match (YYYY-MM-DD)
 // - filters are combined with AND; missing or blank filters are ignored
-function getSessions(filters) {
-    throw new Error('TODO: implementation needed');
+function escapeLike(str) {
+  return str.replace(/[\\%_]/g, '\\$&');
+}
+
+function getSessions(filters = {}) {
+  const conditions = [];
+  const params = [];
+
+  if (typeof filters.course === 'string' && filters.course.trim() !== '') {
+    conditions.push("LOWER(s.course) LIKE ? ESCAPE '\\'");
+    params.push(`%${escapeLike(filters.course.trim().toLowerCase())}%`);
+  }
+
+  if (typeof filters.location === 'string' && filters.location.trim() !== '') {
+    conditions.push("LOWER(s.location) LIKE ? ESCAPE '\\'");
+    params.push(`%${escapeLike(filters.location.trim().toLowerCase())}%`);
+  }
+
+  if (typeof filters.date === 'string' && filters.date.trim() !== '') {
+    conditions.push('s.date = ?');
+    params.push(filters.date.trim());
+  }
+
+  const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+
+  const sql = `
+    SELECT
+      s.id,
+      s.course,
+      s.title,
+      s.date,
+      s.time,
+      s.location,
+      s.capacity,
+      COUNT(r.session_id) AS rsvpCount
+    FROM sessions s
+    LEFT JOIN rsvps r ON r.session_id = s.id
+    ${whereClause}
+    GROUP BY s.id
+    ORDER BY s.date ASC, s.time ASC
+  `;
+
+  return db.prepare(sql).all(...params);
 }
 
 module.exports = {
