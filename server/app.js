@@ -27,6 +27,7 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api', require('./routes/auth'));
 app.use('/api', require('./routes/sessions'));
+app.use('/api', require('./routes/rsvps'));
 
 // Unknown /api routes get a JSON error instead of an HTML page
 app.use('/api', (req, res) => {
