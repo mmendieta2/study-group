@@ -1,4 +1,5 @@
 /* The site header: title, tagline, main links and the signed-in line */
 #site-header p { margin: 4px 0 8px; }
-#site-header nav a { min-height: 44px; display: inline-flex; align-items: center; }
+#site-header nav a, #account a { min-height: 44px; display: inline-flex; align-items: center; }
+#account { column-gap: 12px; }
 #site-header nav a[aria-current="page"] { color: #E6E6E3; font-weight: 700; }

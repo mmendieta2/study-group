@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account - Study Group Finder</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <script type="module" src="js/signup.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header id="site-header"></header>
+    <hr>
+
+    <main>
+      <div id="notice" role="status" hidden></div>
+      <h2>Create account</h2>
+
+      <form id="signup-form" class="form" novalidate>
+        <p class="form-error error" role="alert" hidden></p>
+        <label>Name <input type="text" name="name" placeholder="Your name" autocomplete="name"></label>
+        <label>Email <input type="email" name="email" placeholder="you@school.edu" autocomplete="email"></label>
+        <label>Password <input type="password" name="password" placeholder="At least 8 characters" autocomplete="new-password"></label>
+        <button type="submit" class="btn primary">Create account</button>
+      </form>
+
+      <p class="row switch">Already have an account? <a href="login.html">Log in</a></p>
+    </main>
+
+    <footer class="muted small">CSC 481 team project</footer>
+  </div>
+</body>
+</html>

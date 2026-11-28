@@ -1,0 +1,7 @@
+/* Forms: Log in, Create account, Post a session */
+.form { max-width: 440px; display: flex; flex-direction: column; gap: 14px; }
+.form .btn { align-self: flex-start; padding: 0 22px; }
+.field-error { display: block; }
+
+/* "New here? Create an account" under the form */
+.switch { column-gap: 8px; }

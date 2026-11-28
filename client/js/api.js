@@ -27,3 +27,16 @@ export function showNotice(text, isError = false) {
   notice.className = isError ? 'error' : '';
   notice.hidden = !text;
 }
+
+// Saves a message to show on the NEXT page, for example 'You are logged in.' before
+// going to index.html. That page shows it once with showFlash().
+export function flash(text) {
+  sessionStorage.setItem('notice', text);
+}
+
+export function showFlash() {
+  const text = sessionStorage.getItem('notice');
+  if (!text) return;
+  sessionStorage.removeItem('notice');
+  showNotice(text);
+}
