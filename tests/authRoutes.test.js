@@ -1,29 +1,9 @@
-const { describe, test, before, after, beforeEach } = require('node:test');
+const { describe, test } = require('node:test');
 const assert = require('node:assert/strict');
 
-// helpers MUST be required before the app: it switches to an in-memory database
-const { resetDb } = require('./helpers');
-const app = require('../server/app');
+const { useApi, call } = require('./apiHelpers');
 
-let server;
-let baseUrl;
-before(() => {
-  server = app.listen(0);
-  baseUrl = `http://localhost:${server.address().port}`;
-});
-after(() => server.close());
-beforeEach(resetDb);
-
-// Sends a JSON request. Pass the cookie from an earlier response to stay logged in.
-async function call(method, path, body, cookie) {
-  const res = await fetch(baseUrl + path, {
-    method,
-    headers: { 'Content-Type': 'application/json', ...(cookie && { Cookie: cookie }) },
-    body: body && JSON.stringify(body),
-  });
-  const setCookie = res.headers.getSetCookie()[0];
-  return { status: res.status, body: await res.json(), cookie: setCookie?.split(';')[0] ?? cookie };
-}
+useApi();
 
 const ana = { name: 'Ana Lopez', email: 'ana@example.com', password: 'some-password' };
 
