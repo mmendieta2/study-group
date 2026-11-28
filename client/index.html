@@ -3,10 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Study Group Finder</title>
+  <title>Find sessions - Study Group Finder</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/sessions.css">
+  <script type="module" src="js/find.js"></script>
 </head>
 <body>
-  <h1>Study Group Finder</h1>
-  <p>It works.</p>
+  <div class="page">
+    <header id="site-header"></header>
+    <hr>
+
+    <main>
+      <div id="notice" role="status" hidden></div>
+      <h2>Find a study session</h2>
+
+      <form id="filters" class="filters" aria-label="Filter sessions">
+        <label>Course <input type="search" name="course" placeholder="e.g. CSC 481"></label>
+        <label>Location <input type="search" name="location" placeholder="e.g. Library"></label>
+        <label>Date <input type="date" name="date"></label>
+        <button type="button" id="clear" class="link">Clear</button>
+      </form>
+
+      <p id="count" class="muted" aria-live="polite"></p>
+      <ul id="list" class="sessions"></ul>
+      <div id="empty" class="empty" hidden>
+        <p>No sessions match your search.</p>
+        <button type="button" class="link">Clear filters</button>
+      </div>
+    </main>
+
+    <footer class="muted small">CSC 481 team project</footer>
+  </div>
 </body>
 </html>
