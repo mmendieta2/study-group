@@ -55,8 +55,13 @@ function validateRegistration(data)
 // Looks up a user by email. Ignores upper and lower case ('ANA@x.com' finds 'ana@x.com').
 // Returns { id, name, email }, or undefined if no user has that email.
 // Never include the password hash in the result.
-function findUserByEmail(email) {
-    throw new Error('TODO: implementation needed');
+function findUserByEmail(email)
+{
+  const row = db.prepare(
+    'SELECT id, name, email FROM users WHERE email = ?'
+    ).get(email);
+  
+    return row;
 }
 
 // Looks up a user by id.
@@ -75,19 +80,54 @@ function findUserById(id)
 // - returns { id, name } of the new user
 // - throws Error('Email already registered') if the email is already used
 //   (a different letter case counts as the same email)
-function createUser(data) {
-    throw new Error('TODO: implementation needed');
+function createUser(data) 
+{
+  const name = data.name.trim();
+  const email = data.email.trim();
+  const hash = bcrypt.hashSync(data.password, SALT_ROUNDS);
+
+  try {
+  const result = db.prepare(
+    'INSERT INTO users (name, email, password_hash) VALUES (?,?,?)'
+    ).run(name, email, hash);
+    
+    return { id: Number(result.lastInsertRowid), name: name};
+  }
+catch (error)
+  {
+    if (error.code === 'SQLITE_CONSTRAINT_UNIQUE')
+    {
+  throw new Error('Email already registered');
+    }
+    throw error;
+  }
 }
 
 // Checks an email and password for login.
 // Returns { id, name } when both are correct. Ignores letter case in the email.
 // Returns null when the email is unknown OR the password is wrong.
 // Both cases must give the same result, so the login page cannot tell which one failed.
-function verifyLogin(email, password) {
-    throw new Error('TODO: implementation needed');
+function verifyLogin(email, password) 
+{
+  const row = db.prepare('SELECT id, name, password_hash FROM users WHERE email = ?').get(email);
+
+  //checking if they exist, if we found them
+  if (!row)
+  {
+    return null;
+  }
+  //checking if to verify the password
+  if (!bcrypt.compareSync(password, row.password_hash))
+  {
+    return null;
+  }
+
+  //now returning id and name
+    return {id:row.id, name: row.name};
 }
 
-module.exports = {
+module.exports = 
+{
     validateRegistration,
     findUserByEmail,
     findUserById,

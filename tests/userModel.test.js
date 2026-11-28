@@ -58,7 +58,7 @@ describe('validateRegistration', () => {
     });
 });
 
-describe('findUserByEmail', {todo: true}, () => {
+describe('findUserByEmail', () => {
     test('returns the user without the password hash', () => {
         const id = makeUser({ name: 'Ana Lopez', email: 'ana@example.com' });
         assert.deepEqual(findUserByEmail('ana@example.com'), { id, name: 'Ana Lopez', email: 'ana@example.com' });
@@ -82,7 +82,7 @@ describe('findUserById', () => {
     });
 });
 
-describe('createUser', {todo: true}, () => {
+describe('createUser', () => {
     const savedUser = (email) => db.prepare('SELECT * FROM users WHERE email = ?').get(email);
 
     test('returns the id and name of the new user', () => {
@@ -111,7 +111,7 @@ describe('createUser', {todo: true}, () => {
     });
 });
 
-describe('verifyLogin', {todo: true}, () => {
+describe('verifyLogin', () => {
     let id;
     beforeEach(() => {
         id = makeUser({ name: 'Ana Lopez', email: 'ana@example.com', passwordHash: bcrypt.hashSync('some-password', 4) });
