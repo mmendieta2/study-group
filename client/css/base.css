@@ -64,6 +64,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   font: inherit;
 }
 .btn.primary { border-color: #6FBF9E; background: #6FBF9E; color: #0D1B15; font-weight: 700; }
+.btn.danger { border-color: #F2928A; color: #F2928A; }
 .btn:disabled { border-color: #34373B; background: #1F2124; color: #A2A5A9; cursor: default; }
 
 /* The message box under the header ("Session posted.", or an error in red) */
