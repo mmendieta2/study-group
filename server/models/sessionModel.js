@@ -146,8 +146,24 @@ function getSessions(filters = {}) {
   return db.prepare(sql).all(...params);
 }
 
+// Deletes a session. Only its organizer may do this. Its RSVPs go with it (ON DELETE CASCADE).
+// Returns { ok: true }, or { ok: false, error: 'Session not found' | 'Not your session' }.
+function deleteSession(id, organizerId) {
+    const session = db.prepare('SELECT organizer_id FROM sessions WHERE id = ?').get(id);
+    if (!session) {
+        return { ok: false, error: 'Session not found' };
+    }
+    if (session.organizer_id !== organizerId) {
+        return { ok: false, error: 'Not your session' };
+    }
+
+    db.prepare('DELETE FROM sessions WHERE id = ?').run(id);
+    return { ok: true };
+}
+
 module.exports = {
     validateSession,
     createSession,
-    getSessions
+    getSessions,
+    deleteSession
 };

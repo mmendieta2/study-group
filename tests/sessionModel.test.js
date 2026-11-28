@@ -6,7 +6,8 @@ const { db, resetDb, makeUser, makeSession, makeRsvp } = require('./helpers');
 const {
     validateSession,
     createSession,
-    getSessions
+    getSessions,
+    deleteSession
 } = require('../server/models/sessionModel');
 
 beforeEach(resetDb);
@@ -165,5 +166,24 @@ describe('getSessions', () => {
         assert.deepEqual(getSessions({ course: '%' }), []);
         assert.deepEqual(getSessions({ course: "'; DROP TABLE sessions; --" }), []);
         assert.equal(getSessions({}).length, 1);
+    });
+});
+
+describe('deleteSession', () => {
+    test('deletes the session and its RSVPs', () => {
+        const organizerId = makeUser();
+        const id = makeSession({ organizerId });
+        makeRsvp(id, makeUser());
+        assert.deepEqual(deleteSession(id, organizerId), { ok: true });
+        assert.equal(db.prepare('SELECT COUNT(*) AS n FROM sessions').get().n, 0);
+        assert.equal(db.prepare('SELECT COUNT(*) AS n FROM rsvps').get().n, 0);
+    });
+    test('refuses when the user is not the organizer', () => {
+        const id = makeSession();
+        assert.deepEqual(deleteSession(id, makeUser()), { ok: false, error: 'Not your session' });
+        assert.equal(getSessions({}).length, 1);
+    });
+    test('reports an unknown session', () => {
+        assert.deepEqual(deleteSession(999, makeUser()), { ok: false, error: 'Session not found' });
     });
 });
