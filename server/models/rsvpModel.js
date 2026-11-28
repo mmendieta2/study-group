@@ -1,8 +1,12 @@
 const db = require('../db/database');
 
 // Returns how many people have an RSVP for the session (a number, 0 if none).
-function getRsvpCount(sessionId) {
-    throw new Error('TODO: implementation needed');
+function getRsvpCount(sessionId) { 
+    const row = db
+        .prepare('SELECT COUNT(*) AS total FROM rsvps WHERE session_id = ?')
+        .get(sessionId);
+
+    return row.total;
 }
 
 // Adds an RSVP for the user. Returns an object, and does not throw for these cases:
