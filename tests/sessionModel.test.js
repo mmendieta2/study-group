@@ -7,7 +7,8 @@ const {
     validateSession,
     createSession,
     getSessions,
-    deleteSession
+    deleteSession,
+    updateSession
 } = require('../server/models/sessionModel');
 
 beforeEach(resetDb);
@@ -185,5 +186,33 @@ describe('deleteSession', () => {
     });
     test('reports an unknown session', () => {
         assert.deepEqual(deleteSession(999, makeUser()), { ok: false, error: 'Session not found' });
+    });
+});
+
+describe('updateSession', () => {
+    test('saves the new data, trimmed, with capacity as a number', () => {
+        const organizerId = makeUser();
+        const id = makeSession({ organizerId });
+        const data = { ...validData, title: '  New title  ', capacity: '8' };
+        assert.deepEqual(updateSession(id, organizerId, data), { ok: true });
+        const row = db.prepare('SELECT title, capacity FROM sessions WHERE id = ?').get(id);
+        assert.deepEqual({ ...row }, { title: 'New title', capacity: 8 });
+    });
+    test('refuses when the user is not the organizer', () => {
+        const id = makeSession();
+        assert.deepEqual(updateSession(id, makeUser(), validData), { ok: false, error: 'Not your session' });
+    });
+    test('refuses a capacity below the current RSVP count', () => {
+        const organizerId = makeUser();
+        const id = makeSession({ organizerId });
+        makeRsvp(id, makeUser());
+        makeRsvp(id, makeUser());
+        assert.deepEqual(
+            updateSession(id, organizerId, { ...validData, capacity: '1' }),
+            { ok: false, error: 'Capacity cannot be less than the current RSVPs' }
+        );
+    });
+    test('reports an unknown session', () => {
+        assert.deepEqual(updateSession(999, makeUser(), validData), { ok: false, error: 'Session not found' });
     });
 });

@@ -161,9 +161,53 @@ function deleteSession(id, organizerId) {
     return { ok: true };
 }
 
+// Updates a session. Only its organizer may do this. The data is already validated
+// (see validateSession) and is saved the same way createSession saves it.
+// Returns { ok: true }, or { ok: false, error } with one of:
+//   'Session not found', 'Not your session',
+//   'Capacity cannot be less than the current RSVPs' (nobody gets bumped)
+// The RSVP count check and the update run in ONE transaction, like addRsvp.
+function updateSession(id, organizerId, data) {
+    const run = db.transaction(() => {
+        const session = db.prepare('SELECT organizer_id FROM sessions WHERE id = ?').get(id);
+        if (!session) {
+            return { ok: false, error: 'Session not found' };
+        }
+        if (session.organizer_id !== organizerId) {
+            return { ok: false, error: 'Not your session' };
+        }
+
+        const capacity = Number(data.capacity);
+        const { total } = db
+            .prepare('SELECT COUNT(*) AS total FROM rsvps WHERE session_id = ?')
+            .get(id);
+        if (capacity < total) {
+            return { ok: false, error: 'Capacity cannot be less than the current RSVPs' };
+        }
+
+        db.prepare(`
+            UPDATE sessions
+            SET course = ?, title = ?, date = ?, time = ?, location = ?, capacity = ?
+            WHERE id = ?
+        `).run(
+            data.course.trim(),
+            data.title.trim(),
+            data.date,
+            data.time,
+            data.location.trim(),
+            capacity,
+            id
+        );
+        return { ok: true };
+    });
+
+    return run();
+}
+
 module.exports = {
     validateSession,
     createSession,
     getSessions,
-    deleteSession
+    deleteSession,
+    updateSession
 };
