@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post a session - Study Group Finder</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <script type="module" src="js/post.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header id="site-header"></header>
+    <hr>
+
+    <main>
+      <div id="notice" role="status" hidden></div>
+      <h2>Post a session</h2>
+
+      <form id="post-form" class="form" novalidate>
+        <p class="form-error error" role="alert" hidden></p>
+        <label>Course <input type="text" name="course" placeholder="e.g. CSC 481"></label>
+        <label>Title <input type="text" name="title" placeholder="e.g. Final exam review"></label>
+        <label>Date <input type="date" name="date"></label>
+        <label>Time <input type="time" name="time"></label>
+        <label>Location <input type="text" name="location" placeholder="e.g. Library, Room 204"></label>
+        <label>Capacity (1 to 100) <input type="number" name="capacity" min="1" max="100" placeholder="e.g. 6"></label>
+        <button type="submit" class="btn primary">Post session</button>
+      </form>
+    </main>
+
+    <footer class="muted small">CSC 481 team project</footer>
+  </div>
+</body>
+</html>
