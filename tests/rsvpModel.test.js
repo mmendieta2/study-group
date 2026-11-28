@@ -29,7 +29,7 @@ describe('getRsvpCount', {todo: true}, () => {
     });
 });
 
-describe('addRsvp', {todo: true}, () => {
+describe('addRsvp', () => {
     test('adds the rsvp and returns ok', () => {
         const sessionId = makeSession();
         assert.deepEqual(addRsvp(sessionId, makeUser()), { ok: true });
