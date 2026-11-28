@@ -31,7 +31,22 @@ function removeRsvp(sessionId, userId) {
 // { id, course, title, date, time, location, capacity, rsvpCount }
 // rsvpCount counts ALL RSVPs for that session, not only this user's.
 function getMySessions(userId) {
-    throw new Error('TODO: implementation needed');
+  const sql = `
+    SELECT
+      s.id,
+      s.course,
+      s.title,
+      s.date,
+      s.time,
+      s.location,
+      s.capacity,
+      (SELECT COUNT(*) FROM rsvps WHERE session_id = s.id) AS rsvpCount
+    FROM sessions s
+    WHERE s.id IN (SELECT session_id FROM rsvps WHERE user_id = ?)
+    ORDER BY s.date ASC, s.time ASC
+  `;
+
+  return db.prepare(sql).all(userId);
 }
 
 module.exports = {
