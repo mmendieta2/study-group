@@ -17,7 +17,31 @@ function getRsvpCount(sessionId) {
 // Check in that order. The capacity check and the insert must happen inside ONE
 // db.transaction(), so two people cannot take the last spot at the same time.
 function addRsvp(sessionId, userId) {
-    throw new Error('TODO: implementation needed');
+  const run = db.transaction(() => {
+    const session = db.prepare('SELECT capacity FROM sessions WHERE id = ?').get(sessionId);
+    if (!session) {
+      return { ok: false, error: 'Session not found' };
+    }
+
+    const existing = db
+      .prepare('SELECT 1 FROM rsvps WHERE session_id = ? AND user_id = ?')
+      .get(sessionId, userId);
+    if (existing) {
+      return { ok: false, error: 'Already RSVPed' };
+    }
+
+    const { total } = db
+      .prepare('SELECT COUNT(*) AS total FROM rsvps WHERE session_id = ?')
+      .get(sessionId);
+    if (total >= session.capacity) {
+      return { ok: false, error: 'Session full' };
+    }
+
+    db.prepare('INSERT INTO rsvps (session_id, user_id) VALUES (?, ?)').run(sessionId, userId);
+    return { ok: true };
+  });
+
+  return run();
 }
 
 // Removes the user's RSVP. Always returns { ok: true },
