@@ -16,7 +16,7 @@ beforeEach(resetDb);
 const countRsvps = (sessionId) =>
     db.prepare('SELECT COUNT(*) AS n FROM rsvps WHERE session_id = ?').get(sessionId).n;
 
-describe('getRsvpCount', {todo: true}, () => {
+describe('getRsvpCount', () => {
     test('returns 0 when nobody has joined', () => {
         assert.equal(getRsvpCount(makeSession()), 0);
     });

@@ -15,7 +15,7 @@ beforeEach(resetDb);
 
 const validData = { course: 'CSC300', title: 'Software Development', date: '2026-11-05', time: '10:00', location: 'Room 101', capacity: '5' };
 
-describe('validateSession', {todo: true}, () => {
+describe('validateSession', () => {
     // VALID
     test('should return null for valid session data', () => {
         assert.equal(validateSession(validData), null);
