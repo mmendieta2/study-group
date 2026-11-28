@@ -117,9 +117,10 @@ describe('getSessions', () => {
         assert.equal(getSessions({}).length, 2);
     });
     test('returns each session with exactly the expected fields', () => {
-        const id = makeSession({ course: 'CSC300', title: 'Review', date: '2026-11-05', time: '10:00', location: 'Room 101', capacity: 5 });
+        const organizerId = makeUser();
+        const id = makeSession({ organizerId, course: 'CSC300', title: 'Review', date: '2026-11-05', time: '10:00', location: 'Room 101', capacity: 5 });
         assert.deepEqual(getSessions({}), [
-            { id, course: 'CSC300', title: 'Review', date: '2026-11-05', time: '10:00', location: 'Room 101', capacity: 5, rsvpCount: 0 }
+            { id, organizerId, course: 'CSC300', title: 'Review', date: '2026-11-05', time: '10:00', location: 'Room 101', capacity: 5, rsvpCount: 0 }
         ]);
     });
     test('counts the rsvps of each session separately', () => {

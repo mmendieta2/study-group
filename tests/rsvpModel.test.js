@@ -78,12 +78,13 @@ describe('removeRsvp', () => {
 describe('getMySessions', () => {
     test('returns only the sessions the user joined, with their rsvpCount', () => {
         const userId = makeUser();
-        const joined = makeSession({ title: 'joined', course: 'CSC300', date: '2026-11-05', time: '10:00', location: 'Room 101', capacity: 5 });
+        const organizerId = makeUser();
+        const joined = makeSession({ organizerId, title: 'joined', course: 'CSC300', date: '2026-11-05', time: '10:00', location: 'Room 101', capacity: 5 });
         makeSession({ title: 'not joined' });
         makeRsvp(joined, userId);
         makeRsvp(joined, makeUser());
         assert.deepEqual(getMySessions(userId), [
-            { id: joined, course: 'CSC300', title: 'joined', date: '2026-11-05', time: '10:00', location: 'Room 101', capacity: 5, rsvpCount: 2 }
+            { id: joined, organizerId, course: 'CSC300', title: 'joined', date: '2026-11-05', time: '10:00', location: 'Room 101', capacity: 5, rsvpCount: 2 }
         ]);
     });
     test('returns an empty array when the user has not joined anything', () => {

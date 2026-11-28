@@ -92,7 +92,7 @@ function createSession(organizerId, data) {
 }
 
 // A session in the results looks like:
-// { id, course, title, date, time, location, capacity, rsvpCount }
+// { id, organizerId, course, title, date, time, location, capacity, rsvpCount }
 // rsvpCount is the number of rows in the rsvps table for that session.
 
 // filters = { course, date, location } (all optional)
@@ -129,6 +129,7 @@ function getSessions(filters = {}) {
   const sql = `
     SELECT
       s.id,
+      s.organizer_id AS organizerId,
       s.course,
       s.title,
       s.date,

@@ -56,12 +56,13 @@ function removeRsvp(sessionId, userId) {
 
 // Returns the sessions the user has an RSVP for, sorted by date, then time (earliest first).
 // Returns [] if there are none. Each session looks like:
-// { id, course, title, date, time, location, capacity, rsvpCount }
+// { id, organizerId, course, title, date, time, location, capacity, rsvpCount }
 // rsvpCount counts ALL RSVPs for that session, not only this user's.
 function getMySessions(userId) {
   const sql = `
     SELECT
       s.id,
+      s.organizer_id AS organizerId,
       s.course,
       s.title,
       s.date,
