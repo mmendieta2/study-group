@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My sessions - Study Group Finder</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/sessions.css">
+  <script type="module" src="js/mine.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header id="site-header"></header>
+    <hr>
+
+    <main>
+      <div id="notice" role="status" hidden></div>
+      <h2>My sessions</h2>
+
+      <p id="count" class="muted" aria-live="polite"></p>
+      <ul id="list" class="sessions"></ul>
+      <div id="empty" class="empty" hidden>
+        <p>You have not joined any sessions yet.</p>
+        <a href="index.html">Find sessions</a>
+      </div>
+    </main>
+
+    <footer class="muted small">CSC 481 team project</footer>
+  </div>
+</body>
+</html>
