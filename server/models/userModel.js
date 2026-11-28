@@ -62,8 +62,10 @@ function findUserByEmail(email) {
 // Looks up a user by id.
 // Returns { id, name }, or undefined if no user has that id.
 // Never include the password hash in the result.
-function findUserById(id) {
-    throw new Error('TODO: implementation needed');
+function findUserById(id) 
+{
+ const row = db.prepare('SELECT id, name FROM users WHERE id = ?').get(id); 
+ return row;
 }
 
 // Creates a user. The data is already validated (see validateRegistration).
